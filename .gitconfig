@@ -22,9 +22,6 @@
 [difftool]
 	prompt = false
 
-[url "git@github.com:"]
-	insteadOf = https://github.com/
-
 # Work config - loaded if present (not checked into dotfiles)
 [include]
 	path = ~/.gitconfig.work
