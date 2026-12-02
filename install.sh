@@ -143,6 +143,19 @@ else
     echo "  skip  no .zshrc found - create one and add: ${SOURCE_LINE}"
 fi
 
+# --- Antigravity CLI status line ---
+echo ""
+echo "Antigravity CLI status line:"
+if [[ -x "${DOTFILES_DIR}/setup-agy-statusline.sh" ]]; then
+    AGY_ARGS=(--target "${TARGET_DIR}" --symlink)
+    if [[ "$DRY_RUN" == true ]]; then
+        AGY_ARGS+=(--dry-run)
+    fi
+    "${DOTFILES_DIR}/setup-agy-statusline.sh" "${AGY_ARGS[@]}"
+else
+    echo "  skip  setup-agy-statusline.sh not found"
+fi
+
 # --- Post-install reminders ---
 echo ""
 echo "Done!"

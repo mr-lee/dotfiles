@@ -14,6 +14,7 @@ GIT_USER_EMAIL="mr-lee@users.noreply.github.com"
 CONFIGURE_GPG_AGENT=true
 GPG_CACHE_TTL=604800
 INSTALL_AGENTS=true
+CONFIGURE_AGY_STATUSLINE=true
 CONFIGURE_CLINE_PASS=true
 INSTALL_TMUX_AGENT=true
 INSTALL_CLOUD_HELPERS=true
@@ -34,6 +35,7 @@ Defaults:
   - install Tailscale and Mosh, but do not run tailscale up unless requested
   - configure gpg-agent so pass unlocks cache for one week
   - install Codex, Claude Code, Cline, Cursor Agent, Antigravity CLI, Pi, Hermes, and opencode
+  - configure the Antigravity CLI (`agy`) two-line status line
   - configure Cline Pass adapters for Pi, Hermes, and opencode
   - install tmux-agent wrappers for stable phone/laptop sessions
   - install cloud-agent-doctor, cloud-agent-update, and agent-workspace helpers
@@ -56,6 +58,7 @@ Options:
   --no-gpg-agent-config        Skip gpg-agent pass cache configuration
   --no-tailscale               Skip Tailscale installation
   --no-agents                  Skip agent CLI installation
+  --no-agy-statusline          Skip Antigravity CLI status line configuration
   --no-cline-pass              Skip Cline Pass adapter configuration
   --no-tmux-agent              Skip tmux-agent wrapper installation
   --no-cloud-helpers           Skip cloud-agent-doctor/update/workspace helpers
@@ -132,6 +135,10 @@ while [[ $# -gt 0 ]]; do
       ;;
     --no-agents)
       INSTALL_AGENTS=false
+      shift
+      ;;
+    --no-agy-statusline)
+      CONFIGURE_AGY_STATUSLINE=false
       shift
       ;;
     --no-cline-pass)
@@ -472,6 +479,20 @@ install_agents() {
   fi
 }
 
+configure_agy_statusline() {
+  local setup="${SCRIPT_DIR}/setup-agy-statusline.sh"
+  if [[ ! -x "$setup" ]]; then
+    echo "  WARN  setup-agy-statusline.sh not found or not executable; skipping" >&2
+    return
+  fi
+
+  local args=(--target "$TARGET_DIR")
+  if [[ "$DRY_RUN" == true ]]; then
+    args+=(--dry-run)
+  fi
+  run "$setup" "${args[@]}"
+}
+
 configure_cline_pass() {
   local setup="${SCRIPT_DIR}/setup-cline-pass-agents.sh"
   if [[ ! -x "$setup" ]]; then
@@ -658,6 +679,12 @@ if [[ "$INSTALL_AGENTS" == true ]]; then
   echo
   echo "Agent CLIs"
   install_agents
+fi
+
+if [[ "$CONFIGURE_AGY_STATUSLINE" == true ]]; then
+  echo
+  echo "Antigravity CLI status line"
+  configure_agy_statusline
 fi
 
 if [[ "$CONFIGURE_CLINE_PASS" == true ]]; then

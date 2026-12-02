@@ -12,6 +12,8 @@ Personal dotfiles for macOS/Linux. Managed with symlinks, no framework.
 | `.vimrc` | vim-plug (auto-bootstraps). fzf, fugitive, undotree, surround, commentary, lightline. Space leader. |
 | `.zshrc.personal` | Personal zsh layer - sourced from your system `.zshrc`, doesn't replace it |
 | `starship.toml` | [Starship](https://starship.rs) prompt config |
+| `agy-statusline` | Two-line colorblind-safe status line for Antigravity CLI (`agy`) - pure Python stdlib, zero external deps |
+| `setup-agy-statusline.sh` | One-click installer for `agy-statusline` (works via `curl \| bash` or locally) |
 | `setup-cline-pass-agents.sh` | Credential-free bootstrap for Cline Pass provider config in Pi, Hermes, and opencode |
 | `setup-cloud-agent-machine.sh` | Credential-free Ubuntu/Debian cloud dev bootstrap for agents, Tailscale, Mosh, and tmux launchers |
 | `setup-tailscale-nat64.sh` | Two-host Tailscale NAT64/DNS64 setup for IPv6-only cloud agents |
@@ -33,8 +35,35 @@ This will:
 - Install [Starship](https://starship.rs) via brew if missing
 - Clone zsh-autosuggestions and zsh-syntax-highlighting
 - Append `source ~/.zshrc.personal` to your `.zshrc`
+- Link `agy-statusline` into `~/.local/bin/` and enable it in `~/.gemini/antigravity-cli/settings.json`
 
 Preview first with `./install.sh --dry-run`.
+
+## Antigravity CLI (`agy`) status line
+
+One-click setup (no clone required):
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/mr-lee/dotfiles/master/setup-agy-statusline.sh | bash
+```
+
+Or from a local checkout:
+
+```bash
+./setup-agy-statusline.sh            # install to ~/.local/bin/agy-statusline and enable in settings.json
+./setup-agy-statusline.sh --dry-run  # preview without changes
+./setup-agy-statusline.sh --symlink  # symlink to this repo instead of copying
+./setup-agy-statusline.sh --uninstall
+```
+
+Two-line layout (pure Python 3 stdlib, zero subprocesses, colorblind-safe palette, respects `NO_COLOR`):
+
+- **Line 1:** model & effort, CLI version, mode/state, 10-cell context usage bar, right-aligned working directory and git branch
+- **Line 2:** session cost (or token counts), cache hit rate, elapsed session clock, active badges (queued input, low quota, subagents, tasks, artifacts, sandbox), right-aligned conversation ID
+
+Optional customization:
+- Override or add model pricing in `~/.config/agy-statusline/rates.json` (`{"free": [...], "models": {"<id>": {"input": ..., "output": ..., "cache_read": ..., "cache_write": ...}}}`).
+- Set `AGY_STATUSLINE_CONTEXT_CAP=0` to always scale the context bar against the raw model window size instead of the 256k auto-compaction ceiling.
 
 ## Cloud agent machine
 

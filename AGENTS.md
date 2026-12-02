@@ -11,7 +11,9 @@ Personal dotfiles for Matt Lee. Public repo - no work-specific config here.
 .vimrc             - vim-plug based config (auto-bootstraps plugins)
 .zshrc.personal    - Personal zsh config (sourced from ~/.zshrc)
 starship.toml      - Starship prompt config
-install.sh         - Full setup: symlinks, Starship, zsh plugins, zshrc wiring
+agy-statusline     - Two-line colorblind-safe status line for Antigravity CLI (`agy`)
+setup-agy-statusline.sh - One-click installer for `agy-statusline` (supports `curl | bash` and local runs)
+install.sh         - Full setup: symlinks, Starship, zsh plugins, zshrc wiring, agy status line
 setup-cline-pass-agents.sh - Credential-free Cline Pass setup for Pi, Hermes, opencode
 setup-cloud-agent-machine.sh - Credential-free Ubuntu/Debian cloud dev bootstrap
 setup-tailscale-nat64.sh - Two-host Tailscale NAT64/DNS64 setup for IPv6-only clients
@@ -35,7 +37,8 @@ The install script:
 3. Installs Starship via brew if missing
 4. Clones zsh-autosuggestions and zsh-syntax-highlighting into `~/.zsh/plugins/`
 5. Appends `source ~/.zshrc.personal` to `~/.zshrc` if not already present
-6. Prints post-install steps (vim plugins, new shell)
+6. Symlinks `agy-statusline` into `~/.local/bin/` and configures `~/.gemini/antigravity-cli/settings.json`
+7. Prints post-install steps (vim plugins, new shell)
 
 **After install:** Run `vim +PlugInstall +qa`, then open a new shell.
 
